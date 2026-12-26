@@ -1,0 +1,35 @@
+/* Only what the theme in .streamlit/config.toml cannot do. Keep it small: Streamlit's
+   own class names change between versions, so prefer test ids and st-key-* classes. */
+
+/* Comfortable reading width on large screens. */
+[data-testid="stMainBlockContainer"] {
+  max-width: 68rem;
+}
+
+/* Metrics tables use the full width, and scroll sideways on phones. */
+[class*="st-key-summary_"] [data-testid="stMarkdownContainer"]:has(table) {
+  overflow-x: auto;
+}
+[class*="st-key-summary_"] table {
+  width: 100%;
+  min-width: 36rem;
+  font-variant-numeric: tabular-nums;
+}
+[class*="st-key-summary_"] :is(th, td) {
+  border-width: 0 0 1px;
+}
+
+/* Long paper titles wrap, so give them more line height than Streamlit's headings. */
+h5 {
+  line-height: 1.35 !important;
+}
+
+/* Less empty space around the divider above the Summarize button. */
+[data-testid="stMainBlockContainer"] hr {
+  margin: 1rem 0;
+}
+
+/* Line the download checkbox up with the summary title beside it. */
+[class*="st-key-export_"] {
+  padding-top: 0.4rem;
+}

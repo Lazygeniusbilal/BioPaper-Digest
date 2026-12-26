@@ -1,0 +1,41 @@
+# Colours and type: navy for actions and links, neutral greys for everything else.
+# Fonts are the ones bundled with Streamlit, so nothing is loaded from other sites.
+
+[theme]
+font = "sans-serif"
+headingFont = "serif"
+headingFontSizes = ["2.5rem", "1.75rem", "1.2rem", "1.125rem", "1.125rem", "1rem"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "0.5rem"
+paddingTop = "1rem"
+showWidgetBorder = true
+linkUnderline = false
+
+[theme.sidebar]
+headingFont = "sans-serif"
+headingFontSizes = ["1.25rem", "1.0625rem"]
+paddingTop = "0.5rem"
+
+[theme.light]
+primaryColor = "#1F4E79"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7F9"
+textColor = "#1F2933"
+linkColor = "#1F4E79"
+borderColor = "#D5DBE1"
+
+[theme.light.sidebar]
+backgroundColor = "#F5F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#3A76B0"
+backgroundColor = "#15191E"
+secondaryBackgroundColor = "#1F252C"
+textColor = "#E6EAEE"
+linkColor = "#8FBCE6"
+borderColor = "#38414B"
+
+[theme.dark.sidebar]
+backgroundColor = "#1B2026"
+secondaryBackgroundColor = "#262D35"

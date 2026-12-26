@@ -1,0 +1,10 @@
+# Ignore everything, then allow only what the app needs.
+# This keeps .env, context.md and other private files out of the image.
+*
+!requirements.txt
+!app.py
+!assets/
+!biopaper/
+!.streamlit/
+.streamlit/secrets.toml
+**/__pycache__/

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Lint
+        run: uvx ruff@0.17.8 check --select E,F,I --line-length 100 --ignore E501 .
+
+      - name: Check that uv.lock and requirements.txt are up to date
+        run: |
+          uv lock --check
+          uv export --no-dev --no-hashes --no-emit-project -o requirements.txt
+          git diff --exit-code requirements.txt
+
+      - name: Test
+        run: uv run --locked pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t biopaper-digest .
+
+      - name: Check that the app starts
+        run: |
+          docker run -d --name app -p 8501:8501 biopaper-digest
+          for i in $(seq 30); do
+            curl -fs http://localhost:8501/_stcore/health && exit 0
+            sleep 1
+          done
+          docker logs app
+          exit 1
