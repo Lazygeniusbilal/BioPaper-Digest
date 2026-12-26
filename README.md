@@ -2,6 +2,8 @@
 
 A Streamlit app that finds biomedical papers on PubMed, or reads PDFs you upload, and turns them into structured clinical and statistical summaries.
 
+**Live app:** <https://biopaper-digest-psqeeccegbdeykzyfkdhgv.streamlit.app/>
+
 Each summary covers:
 
 - **Study design & cohort:** sample size, selected or unselected population, follow-up/attrition
