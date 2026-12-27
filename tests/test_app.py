@@ -233,6 +233,11 @@ def test_upload_several_pdfs(calls):
     assert len(calls) == 2
 
 
+def test_upload_size_is_limited():
+    """Streamlit enforces the limit set in .streamlit/config.toml; its default is 200 MB."""
+    assert start().file_uploader[0].proto.max_upload_size_mb == 25
+
+
 def test_choose_which_summaries_to_download(calls, monkeypatch):
     exported = {}
     real = export.export_file

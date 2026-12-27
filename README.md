@@ -52,7 +52,7 @@ You can type any other model ID in the model box. On Groq, Llama models do not e
 
 1. Choose a provider and enter your key.
 2. In **Search PubMed**, type a question or choose a preset topic in the sidebar, then click **Search PubMed**. The app turns your question into a PubMed query behind the scenes. **Sort by** offers *Most recent* or *Best match* (see below). Tick the papers you want. If nothing is found, reword the question or widen the date range. Questions that are not about biomedical research, requests for personal medical advice, and attempts to change the app's instructions are not searched; the app asks for a relevant question instead.
-3. In **Upload PDFs**, add one or more PDFs. You can combine them with ticked papers.
+3. In **Upload PDFs**, add one or more PDFs, up to 25 MB each. You can combine them with ticked papers.
 4. Click **Summarize**, then tick the summaries you want and download them. With two or more ticked,
    choose one combined file or separate files (ZIP).
 
@@ -78,6 +78,7 @@ No secrets are needed: each visitor enters their own key.
 - **Not medical advice.** Check figures against the original paper.
 - For every metric, sample size and follow-up figure, the model must quote the paper. The app checks that the quote exists and contains the number, and marks it `unverified` if not. This catches invented numbers, but not a real number given the wrong label.
 - PubMed supplies abstracts only, so many details may show as "Not reported". Upload the PDF for a fuller summary.
+- Each PDF can be up to 25 MB. To change this, edit `maxUploadSize` in `.streamlit/config.toml`.
 - Scanned PDFs are not supported. Complex tables may be read incorrectly.
 
 ## Privacy
@@ -121,7 +122,7 @@ Every model call goes through `generate()` in `llm.py`, which returns data in th
 | File | Purpose |
 |---|---|
 | `app.py` | User interface |
-| `.streamlit/config.toml` | Colours, fonts and spacing, for light and dark mode |
+| `.streamlit/config.toml` | Upload size limit; colours, fonts and spacing, for light and dark mode |
 | `assets/style.css` | The few styles the theme file cannot set |
 | `biopaper/constants.py` | Model names, API key links, PubMed URLs, preset topics: update them here |
 | `biopaper/prompts.py` | All prompts: edit wording here |

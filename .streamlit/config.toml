@@ -1,3 +1,7 @@
+[server]
+# Per file, in MB. Uploads are held in memory shared by all visitors.
+maxUploadSize = 25
+
 # Colours and type: navy for actions and links, neutral greys for everything else.
 # Fonts are the ones bundled with Streamlit, so nothing is loaded from other sites.
 
